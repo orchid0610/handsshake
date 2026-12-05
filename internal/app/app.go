@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"sync"
 
+	"handsshake/internal/settings"
 	"handsshake/internal/sshconn"
 	"handsshake/internal/vault"
-	"handsshake/internal/settings"
 )
 
 type App struct {
@@ -19,10 +19,12 @@ type App struct {
 	vault *vault.Vault
 	known *sshconn.KnownHosts
 
-	mu       sync.Mutex // protects the two maps below
-	sessions map[string]*session
-	prompts  map[string]chan bool // pending "trust this host?" questions
-	settings *settings.Store
+	mu        sync.Mutex // protects the maps below
+	sessions  map[string]*session
+	prompts   map[string]chan bool // pending "trust this host?" questions
+	sftps     map[string]*sftpSession
+	transfers map[string]*transfer
+	settings  *settings.Store
 }
 
 func New() (*App, error) {
@@ -35,11 +37,13 @@ func New() (*App, error) {
 		return nil, err
 	}
 	return &App{
-		vault:    vault.New(vp),
-		settings: st,
-		known:    sshconn.NewKnownHosts(filepath.Join(filepath.Dir(vp), "known_hosts")),
-		sessions: map[string]*session{},
-		prompts:  map[string]chan bool{},
+		vault:     vault.New(vp),
+		settings:  st,
+		known:     sshconn.NewKnownHosts(filepath.Join(filepath.Dir(vp), "known_hosts")),
+		sessions:  map[string]*session{},
+		prompts:   map[string]chan bool{},
+		sftps:     map[string]*sftpSession{},
+		transfers: map[string]*transfer{},
 	}, nil
 }
 
@@ -58,6 +62,7 @@ func (a *App) shutdown(_ context.Context) {
 	for _, id := range ids {
 		a.Disconnect(id)
 	}
+	a.closeAllSFTP()
 	a.vault.Lock()
 }
 

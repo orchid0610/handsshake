@@ -7,6 +7,7 @@ import (
 	"errors"
 	"math"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
@@ -25,6 +26,7 @@ type Settings struct {
 	CompactSpacing  bool    `json:"compactSpacing"`
 	ShowStatusBar   bool    `json:"showStatusBar"`
 	AutoLockMinutes int     `json:"autoLockMinutes"` // 0 = never
+	DownloadDir     string  `json:"downloadDir"`     // absolute path; "" = the Downloads folder
 }
 
 func Default() Settings {
@@ -66,6 +68,10 @@ func (s Settings) Sanitize() Settings {
 	s.LineHeight = clamp(s.LineHeight, 1.0, 2.0, d.LineHeight)
 	s.Scrollback = min(100000, max(500, s.Scrollback))
 	s.AutoLockMinutes = min(1440, max(0, s.AutoLockMinutes))
+	s.DownloadDir = strings.TrimSpace(s.DownloadDir)
+	if len(s.DownloadDir) > 1024 || (s.DownloadDir != "" && !filepath.IsAbs(s.DownloadDir)) {
+		s.DownloadDir = d.DownloadDir
+	}
 	return s
 }
 
