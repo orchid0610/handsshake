@@ -5,6 +5,7 @@ import {settings} from '../models';
 import {keyinfo} from '../models';
 import {vault} from '../models';
 import {hostimport} from '../models';
+import {sshconn} from '../models';
 
 export function AnswerHostKey(arg1:string,arg2:boolean):Promise<void>;
 
@@ -45,6 +46,30 @@ export function PreviewSSHConfig(arg1:string):Promise<hostimport.Preview>;
 export function RecoverVault(arg1:string,arg2:string):Promise<void>;
 
 export function Resize(arg1:string,arg2:number,arg3:number):Promise<void>;
+
+export function SFTPCancel(arg1:string):Promise<void>;
+
+export function SFTPChmod(arg1:string,arg2:string,arg3:number):Promise<void>;
+
+export function SFTPClose(arg1:string):Promise<void>;
+
+export function SFTPDiskUsage(arg1:string,arg2:string):Promise<sshconn.DiskUsage>;
+
+export function SFTPDownload(arg1:string,arg2:string):Promise<app.TransferInfo>;
+
+export function SFTPList(arg1:string,arg2:string):Promise<Array<sshconn.FileEntry>>;
+
+export function SFTPMkdir(arg1:string,arg2:string):Promise<void>;
+
+export function SFTPOpen(arg1:string,arg2:string):Promise<app.SFTPInfo>;
+
+export function SFTPPickUpload(arg1:boolean):Promise<Array<string>>;
+
+export function SFTPRemove(arg1:string,arg2:string):Promise<void>;
+
+export function SFTPRename(arg1:string,arg2:string,arg3:string):Promise<void>;
+
+export function SFTPUploadPaths(arg1:string,arg2:string,arg3:Array<string>,arg4:boolean):Promise<app.UploadResult>;
 
 export function SaveHost(arg1:app.HostInput):Promise<string>;
 

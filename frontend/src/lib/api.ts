@@ -9,6 +9,11 @@ import type {
   ConnectInfo,
   Snippet,
   KeyInfo,
+  FileEntry,
+  DiskUsage,
+  SFTPInfo,
+  TransferInfo,
+  UploadResult,
 } from "./types";
 
 /** Wails rejects with a plain string; turn anything into readable text. */
@@ -54,6 +59,37 @@ export const api = {
     Go.SaveSnippet(id, title, code),
   deleteSnippet: (id: string) => Go.DeleteSnippet(id),
   listKeys: () => Go.ListKeys() as unknown as Promise<KeyInfo[]>,
+
+  sftpOpen: (id: string, hostId: string) =>
+    Go.SFTPOpen(id, hostId) as unknown as Promise<SFTPInfo>,
+  sftpClose: (id: string) => Go.SFTPClose(id),
+  sftpList: (id: string, dir: string) =>
+    Go.SFTPList(id, dir) as unknown as Promise<FileEntry[]>,
+  sftpDiskUsage: (id: string, dir: string) =>
+    Go.SFTPDiskUsage(id, dir) as unknown as Promise<DiskUsage>,
+  sftpMkdir: (id: string, path: string) => Go.SFTPMkdir(id, path),
+  sftpRename: (id: string, from: string, to: string) =>
+    Go.SFTPRename(id, from, to),
+  sftpChmod: (id: string, path: string, perm: number) =>
+    Go.SFTPChmod(id, path, perm),
+  sftpRemove: (id: string, path: string) => Go.SFTPRemove(id, path),
+  sftpDownload: (id: string, remotePath: string) =>
+    Go.SFTPDownload(id, remotePath) as unknown as Promise<TransferInfo>,
+  sftpPickUpload: (folder: boolean) =>
+    Go.SFTPPickUpload(folder) as unknown as Promise<string[] | null>,
+  sftpUploadPaths: (
+    id: string,
+    remoteDir: string,
+    localPaths: string[],
+    overwrite: boolean,
+  ) =>
+    Go.SFTPUploadPaths(
+      id,
+      remoteDir,
+      localPaths,
+      overwrite,
+    ) as unknown as Promise<UploadResult>,
+  sftpCancel: (transferId: string) => Go.SFTPCancel(transferId),
 };
 
 export const events = { on: EventsOn };

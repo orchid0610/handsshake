@@ -42,6 +42,7 @@ export interface Settings {
   autoLockMinutes: number;
   compactSpacing: boolean;
   showStatusBar: boolean;
+  downloadDir: string; // absolute path; empty means the Downloads folder
 }
 
 export interface ImportCandidate {
@@ -80,4 +81,50 @@ export interface KeyInfo {
   encrypted: boolean;
   status: "ok" | "locked" | "missing" | "invalid";
   usedBy: string[];
+}
+
+export interface FileEntry {
+  name: string;
+  path: string; // absolute remote path
+  size: number;
+  mode: string; // e.g. "drwxr-xr-x"
+  perm: number; // permission bits, e.g. 0o755
+  modTime: number; // unix seconds
+  isDir: boolean; // folders, and symlinks that point to a folder
+  isSymlink: boolean;
+  uid: number;
+  gid: number;
+}
+
+export interface DiskUsage {
+  total: number;
+  free: number;
+}
+
+export interface SFTPInfo {
+  home: string;
+  hostKeyType: string;
+}
+
+export interface TransferInfo {
+  id: string;
+  name: string;
+  direction: "download" | "upload";
+  path: string; // local path for downloads, remote path for uploads
+}
+
+export type TransferState = "running" | "done" | "error" | "canceled";
+
+export interface TransferEvent extends TransferInfo {
+  sessionId: string;
+  state: TransferState;
+  done: number;
+  total: number;
+  speed: number; // bytes per second
+  error?: string;
+}
+
+export interface UploadResult {
+  started: TransferInfo[] | null;
+  conflicts: string[] | null;
 }

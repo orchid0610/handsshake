@@ -82,6 +82,54 @@ export function Resize(arg1, arg2, arg3) {
   return window['go']['app']['App']['Resize'](arg1, arg2, arg3);
 }
 
+export function SFTPCancel(arg1) {
+  return window['go']['app']['App']['SFTPCancel'](arg1);
+}
+
+export function SFTPChmod(arg1, arg2, arg3) {
+  return window['go']['app']['App']['SFTPChmod'](arg1, arg2, arg3);
+}
+
+export function SFTPClose(arg1) {
+  return window['go']['app']['App']['SFTPClose'](arg1);
+}
+
+export function SFTPDiskUsage(arg1, arg2) {
+  return window['go']['app']['App']['SFTPDiskUsage'](arg1, arg2);
+}
+
+export function SFTPDownload(arg1, arg2) {
+  return window['go']['app']['App']['SFTPDownload'](arg1, arg2);
+}
+
+export function SFTPList(arg1, arg2) {
+  return window['go']['app']['App']['SFTPList'](arg1, arg2);
+}
+
+export function SFTPMkdir(arg1, arg2) {
+  return window['go']['app']['App']['SFTPMkdir'](arg1, arg2);
+}
+
+export function SFTPOpen(arg1, arg2) {
+  return window['go']['app']['App']['SFTPOpen'](arg1, arg2);
+}
+
+export function SFTPPickUpload(arg1) {
+  return window['go']['app']['App']['SFTPPickUpload'](arg1);
+}
+
+export function SFTPRemove(arg1, arg2) {
+  return window['go']['app']['App']['SFTPRemove'](arg1, arg2);
+}
+
+export function SFTPRename(arg1, arg2, arg3) {
+  return window['go']['app']['App']['SFTPRename'](arg1, arg2, arg3);
+}
+
+export function SFTPUploadPaths(arg1, arg2, arg3, arg4) {
+  return window['go']['app']['App']['SFTPUploadPaths'](arg1, arg2, arg3, arg4);
+}
+
 export function SaveHost(arg1) {
   return window['go']['app']['App']['SaveHost'](arg1);
 }

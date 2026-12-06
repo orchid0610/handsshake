@@ -19,10 +19,13 @@
   import { snippets } from "./lib/stores/snippets.svelte";
   import SnippetsDrawer from "./lib/components/SnippetsDrawer.svelte";
   import KeysPage from './lib/pages/KeysPage.svelte'
+  import SftpPage from "./lib/pages/SftpPage.svelte";
+  import { sftp } from "./lib/stores/sftp.svelte";
 
   onMount(() => {
     settings.load(); // settings hold no secrets, so this works while the vault is locked
     app.init();
+    sftp.init();
   });
 
   // The chosen theme recolours the whole app.
@@ -68,8 +71,10 @@
 
   // Snippets live in the vault: load them when it opens, forget them when it locks.
   $effect(() => {
-    if (app.gated) snippets.clear();
-    else snippets.load();
+    if (app.gated) {
+      snippets.clear();
+      void sftp.disconnect();
+    } else snippets.load();
   });
 
   // The drawer and the "+" picker never show together, and the drawer belongs to the terminal page.
@@ -164,17 +169,7 @@
     {:else if app.page === "settings"}
       <section class="page glow"><SettingsPage /></section>
     {:else if app.page === "sftp"}
-      <section class="page glow">
-        <EmptyPage
-          icon="folder"
-          eyebrow="File transfer"
-          title="SFTP"
-          tag="Coming soon"
-          text="Connect to a host to browse and transfer files securely."
-          action="Choose a host"
-          disabled
-        />
-      </section>
+      <section class="page glow"><SftpPage /></section>
     {:else if app.page === "keys"}
       <section class="page glow"><KeysPage /></section>
     {/if}

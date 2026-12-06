@@ -14,6 +14,7 @@ export const DEFAULTS: Settings = {
   compactSpacing: false,
   showStatusBar: true,
   autoLockMinutes: 0,
+  downloadDir: "",
 };
 
 export const FONT_STACKS: Record<Settings["fontFamily"], string> = {
