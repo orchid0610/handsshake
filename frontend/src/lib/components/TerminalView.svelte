@@ -6,6 +6,7 @@
   import "@xterm/xterm/css/xterm.css";
   import { api, events, errText } from "../api";
   import { mix } from "../appTheme";
+  import { boldFor, ensureFont } from "../fonts";
   import { app } from "../stores/app.svelte";
   import { settings } from "../stores/settings.svelte";
   import { tabs, type Tab } from "../stores/tabs.svelte";
@@ -144,14 +145,23 @@
   }
 
   onMount(async () => {
-    // xterm measures character cells once; make sure the font is ready first.
-    await document.fonts.load('13px "JetBrains Mono"').catch(() => {});
+    // xterm measures character cells when it opens; make sure the font files
+    // for the normal and bold weights are ready first.
+    const weight = settings.weight;
+    await ensureFont(settings.fontStack, settings.value.fontSize, [
+      weight,
+      boldFor(weight),
+    ]);
     if (disposed) return;
 
     const s = settings.value;
     const t = new Terminal({
       fontFamily: settings.fontStack,
       fontSize: s.fontSize,
+      fontWeight: weight,
+      fontWeightBold: boldFor(weight),
+      // Bold is shown with the bold weight, not by switching to the bright colour.
+      drawBoldTextInBrightColors: false,
       lineHeight: s.lineHeight,
       cursorStyle: s.cursorStyle,
       cursorBlink: s.cursorBlink,
@@ -218,6 +228,8 @@
     start();
   });
 
+  let fontRun = 0; // a slow font load must not overwrite a newer choice
+
   // Apply settings changes to this terminal live.
   $effect(() => {
     // Read everything BEFORE the early return, so Svelte tracks it even on the first run.
@@ -234,18 +246,30 @@
     void showStatusBar;
     const theme = settings.theme.colors;
     const family = settings.fontStack;
+    const weight = settings.weight;
     if (!term) return;
 
     term.options.theme = theme;
-    term.options.fontFamily = family;
-    term.options.fontSize = fontSize;
     term.options.lineHeight = lineHeight;
     term.options.cursorStyle = cursorStyle;
     term.options.cursorBlink = cursorBlink;
     term.options.scrollback = scrollback;
+
+    // Font changes wait until the font files are ready, so xterm measures the
+    // real glyphs; then re-fit, because the cell size changes how many columns fit.
+    const run = ++fontRun;
+    ensureFont(family, fontSize, [weight, boldFor(weight)]).then(async () => {
+      if (run !== fontRun || disposed || !term) return;
+      term.options.fontFamily = family;
+      term.options.fontSize = fontSize;
+      term.options.fontWeight = weight;
+      term.options.fontWeightBold = boldFor(weight);
+      await tick();
+      if (active) fit?.fit();
+    });
     tick().then(() => {
       if (active) fit?.fit();
-    }); // font and padding changes alter how many columns fit
+    }); // padding changes alter how many columns fit
   });
 
   // When this tab becomes the visible one, re-measure it and focus it.

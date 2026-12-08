@@ -2,6 +2,7 @@
   import { app } from "../stores/app.svelte";
   import { settings } from "../stores/settings.svelte";
   import { THEMES } from "../themes";
+  import { FONT_WEIGHTS, boldFor } from "../fonts";
   import { api, errText } from "../api";
   import type { Settings } from "../types";
   import Icon from "../components/Icon.svelte";
@@ -134,6 +135,26 @@
               onclick={() => settings.update({ fontFamily: "system" })}
               >System Mono</button
             >
+          </div>
+        </div>
+
+        <div class="setting">
+          <div class="label">
+            <strong>Font weight</strong><small
+              >{s.fontFamily === "jetbrains-mono"
+                ? "Lighter weights often read better on dark themes."
+                : "Available with JetBrains Mono."}</small
+            >
+          </div>
+          <div class="seg" role="group" aria-label="Font weight">
+            {#each FONT_WEIGHTS as w (w.value)}
+              <button
+                class:on={settings.weight === w.value}
+                disabled={s.fontFamily !== "jetbrains-mono"}
+                onclick={() => settings.update({ fontWeight: w.value })}
+                >{w.label}</button
+              >
+            {/each}
           </div>
         </div>
 
@@ -366,24 +387,31 @@
           style:color={ui.text}
           style:font-family={settings.fontStack}
           style:font-size="{s.fontSize}px"
+          style:font-weight={settings.weight}
           style:line-height={s.lineHeight}
         >
           <p>
-            <span style:color={ui.accent}>dev@server</span><span
-              style:color={ui.path}>:~$</span
+            <span
+              style:color={ui.accent}
+              style:font-weight={boldFor(settings.weight)}>dev@server</span
+            ><span style:color={ui.path}>:~$</span
             > ssh production
           </p>
           <p style:color={ui.muted}>Connected to 203.0.113.8</p>
           <p>
-            <span style:color={ui.accent}>root@production</span><span
-              style:color={ui.path}>:~$</span
+            <span
+              style:color={ui.accent}
+              style:font-weight={boldFor(settings.weight)}>root@production</span
+            ><span style:color={ui.path}>:~$</span
             > uptime
           </p>
           <p>10:24:08 up 42 days, 3 users</p>
           <p style:color={ui.accent}>System operational</p>
           <p>
-            <span style:color={ui.accent}>root@production</span><span
-              style:color={ui.path}>:~$</span
+            <span
+              style:color={ui.accent}
+              style:font-weight={boldFor(settings.weight)}>root@production</span
+            ><span style:color={ui.path}>:~$</span
             >
             <span
               class="cursor {s.cursorStyle}"
@@ -602,6 +630,10 @@
   .seg button.on {
     background: var(--accent-soft);
     color: var(--accent-text);
+  }
+  .seg button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .range {

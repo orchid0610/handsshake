@@ -18,6 +18,7 @@ import (
 type Settings struct {
 	Theme           string  `json:"theme"`
 	FontFamily      string  `json:"fontFamily"`  // "jetbrains-mono" | "system"
+	FontWeight      int     `json:"fontWeight"`  // 300 | 400 | 500
 	FontSize        float64 `json:"fontSize"`    // px
 	LineHeight      float64 `json:"lineHeight"`  // multiplier
 	CursorStyle     string  `json:"cursorStyle"` // "block" | "bar" | "underline"
@@ -33,8 +34,9 @@ func Default() Settings {
 	return Settings{
 		Theme:           "emerald",
 		FontFamily:      "jetbrains-mono",
+		FontWeight:      400,
 		FontSize:        13,
-		LineHeight:      1.4,
+		LineHeight:      1.25,
 		CursorStyle:     "block",
 		CursorBlink:     true,
 		Scrollback:      5000,
@@ -46,6 +48,7 @@ func Default() Settings {
 
 var (
 	fontFamilies = []string{"jetbrains-mono", "system"}
+	fontWeights  = []int{300, 400, 500}
 	cursorStyles = []string{"block", "bar", "underline"}
 )
 
@@ -60,6 +63,9 @@ func (s Settings) Sanitize() Settings {
 	}
 	if !slices.Contains(fontFamilies, s.FontFamily) {
 		s.FontFamily = d.FontFamily
+	}
+	if !slices.Contains(fontWeights, s.FontWeight) {
+		s.FontWeight = d.FontWeight
 	}
 	if !slices.Contains(cursorStyles, s.CursorStyle) {
 		s.CursorStyle = d.CursorStyle

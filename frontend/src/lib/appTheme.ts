@@ -37,6 +37,7 @@ const BUTTONS: Record<string, { top: string; bottom: string; border: string }> =
     forest: { top: "#2e8b4a", bottom: "#1b5f31", border: "#3a9d57" },
     graphite: { top: "#3d8a6c", bottom: "#295f49", border: "#4b9a7b" },
     amber: { top: "#a47625", bottom: "#6c4b15", border: "#bd8b33" },
+    gruvbox: { top: "#b8540c", bottom: "#8a3d08", border: "#cf6a1a" },
   };
 
 /** Every colour the app uses, derived from one terminal theme. */

@@ -176,6 +176,38 @@ export const THEMES: TerminalTheme[] = [
       brightWhite: "#efe6d4",
     },
   ),
+  theme(
+    "gruvbox",
+    "Gruvbox",
+    "Warm and retro",
+    {
+      background: "#1d2021",
+      surface: "#282828",
+      border: "#3c3836",
+      text: "#ebdbb2",
+      muted: "#928374",
+      accent: "#fe8019",
+      path: "#8ec07c",
+    },
+    {
+      black: "#282828",
+      red: "#cc241d",
+      green: "#98971a",
+      yellow: "#d79921",
+      blue: "#458588",
+      magenta: "#b16286",
+      cyan: "#689d6a",
+      white: "#a89984",
+      brightBlack: "#928374",
+      brightRed: "#fb4934",
+      brightGreen: "#b8bb26",
+      brightYellow: "#fabd2f",
+      brightBlue: "#83a598",
+      brightMagenta: "#d3869b",
+      brightCyan: "#8ec07c",
+      brightWhite: "#ebdbb2",
+    },
+  ),
 ];
 
 /** Unknown ids (say, from an older settings file) fall back to the first theme. */

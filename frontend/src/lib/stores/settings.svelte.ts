@@ -6,8 +6,9 @@ import { app } from "./app.svelte";
 export const DEFAULTS: Settings = {
   theme: "emerald",
   fontFamily: "jetbrains-mono",
+  fontWeight: 400,
   fontSize: 13,
-  lineHeight: 1.4,
+  lineHeight: 1.25,
   cursorStyle: "block",
   cursorBlink: true,
   scrollback: 5000,
@@ -28,6 +29,10 @@ class SettingsStore {
   theme = $derived(themeById(this.value.theme));
   fontStack = $derived(
     FONT_STACKS[this.value.fontFamily] ?? FONT_STACKS["jetbrains-mono"],
+  );
+  /** System fonts rarely ship Light or Medium, so the weight only applies to the bundled font. */
+  weight = $derived(
+    this.value.fontFamily === "jetbrains-mono" ? this.value.fontWeight : 400,
   );
 
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -57,6 +62,7 @@ class SettingsStore {
     const {
       theme,
       fontFamily,
+      fontWeight,
       fontSize,
       lineHeight,
       cursorStyle,
@@ -68,6 +74,7 @@ class SettingsStore {
     this.update({
       theme,
       fontFamily,
+      fontWeight,
       fontSize,
       lineHeight,
       cursorStyle,

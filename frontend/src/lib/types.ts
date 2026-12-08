@@ -34,6 +34,7 @@ export interface HostInput {
 export interface Settings {
   theme: string;
   fontFamily: "jetbrains-mono" | "system";
+  fontWeight: 300 | 400 | 500;
   fontSize: number;
   lineHeight: number;
   cursorStyle: "block" | "bar" | "underline";

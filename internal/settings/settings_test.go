@@ -43,16 +43,29 @@ func TestRoundTrip(t *testing.T) {
 
 func TestSanitizeClampsEverything(t *testing.T) {
 	got := Settings{
-		Theme: "", FontFamily: "comic-sans", FontSize: 500, LineHeight: 0,
+		Theme: "", FontFamily: "comic-sans", FontWeight: 450, FontSize: 500, LineHeight: 0,
 		CursorStyle: "zigzag", Scrollback: -5, AutoLockMinutes: 99999,
 	}.Sanitize()
 
 	want := Settings{
-		Theme: "emerald", FontFamily: "jetbrains-mono", FontSize: 28, LineHeight: 1.0,
+		Theme: "emerald", FontFamily: "jetbrains-mono", FontWeight: 400, FontSize: 28, LineHeight: 1.0,
 		CursorStyle: "block", Scrollback: 500, AutoLockMinutes: 1440,
 	}
 	if got != want {
 		t.Fatalf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestFontWeightOnlyAllowsBundledWeights(t *testing.T) {
+	for _, w := range []int{300, 400, 500} {
+		if got := (Settings{FontWeight: w}).Sanitize().FontWeight; got != w {
+			t.Fatalf("weight %d was changed to %d", w, got)
+		}
+	}
+	for _, w := range []int{-1, 0, 100, 450, 700, 900} {
+		if got := (Settings{FontWeight: w}).Sanitize().FontWeight; got != Default().FontWeight {
+			t.Fatalf("weight %d should fall back to the default, got %d", w, got)
+		}
 	}
 }
 

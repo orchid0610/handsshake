@@ -250,6 +250,7 @@ export namespace settings {
 	export class Settings {
 	    theme: string;
 	    fontFamily: string;
+	    fontWeight: number;
 	    fontSize: number;
 	    lineHeight: number;
 	    cursorStyle: string;
@@ -268,6 +269,7 @@ export namespace settings {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.theme = source["theme"];
 	        this.fontFamily = source["fontFamily"];
+	        this.fontWeight = source["fontWeight"];
 	        this.fontSize = source["fontSize"];
 	        this.lineHeight = source["lineHeight"];
 	        this.cursorStyle = source["cursorStyle"];
